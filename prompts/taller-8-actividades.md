@@ -151,3 +151,37 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 **Resultado:** 1 intento de implementación; no hubo correcciones iterativas. La ejecución de pytest y Ruff quedó pendiente porque esas herramientas no estaban instaladas.
 
+## Contenido inicial
+
+**Objetivo:** cargar 3 actividades de 5 preguntas del curso.
+**Herramienta y modelo:** Copilot con el modelo gpt-luna-6.
+**Prompt:**
+```text
+## Rol
+Actúa como desarrollador backend y diseñador de contenidos educativos para niños de 6 a 10 años.
+
+## Objetivo
+Crear en app/datos_iniciales.py la función cargar_datos_iniciales(sesion), que carga el contenido inicial del curso Lectura, y llamarla en el ciclo de vida de app/main.py después de crear_tablas().
+
+## Contexto
+Lee AGENTS.md, specs/encargo.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/main.py y tests/aceptacion/test_datos_iniciales.py.
+
+## Restricciones
+- Carga una clase con un código de 6 caracteres, 3 niños con alias de animales y avatares de la lista de specs/respuestas-cliente.md, y 3 actividades de 5 preguntas cada una.
+- En cada actividad, el cuento corto se guarda en el campo de descripción de la actividad y las 5 preguntas se refieren a ese cuento.
+- Las preguntas siguen los temas y los ejemplos de specs/encargo.md, tienen 3 o 4 opciones y una sola respuesta correcta.
+- Solo carga los datos si la base de datos no tiene ninguna clase, para que al ejecutarla dos veces no se duplique nada.
+- Todos los datos son ficticios y los alias no son nombres de personas.
+- No modifiques ningún archivo de la carpeta tests.
+
+## Formato de salida
+Antes de escribir código, muestra los títulos de las 3 actividades con su cuento corto (descripción) y sus 15 preguntas con sus opciones y la respuesta correcta, y espera mi aprobación.
+
+## Ejemplo
+Actividad 1: «El zorro y el puente». Descripción (cuento corto): «Mateo el zorro quería cruzar el río para buscar moras, pero el puente estaba roto. Con ayuda de su amiga la tortuga, juntaron ramas secas y construyeron un paso seguro antes del anochecer.». Pregunta: «¿Por qué Mateo quería cruzar el río?». Opciones: Para buscar moras, Para pescar peces, Para visitar a un oso. Respuesta correcta: Para buscar moras.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_datos_iniciales.py, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+**Resultado:** No se documentaron preguntas corregidas en la revisión; se implementaron las 15 preguntas de las tres actividades aprobadas. La verificación con pytest aprobo todas las pruebas y Ruff dio como resultado All passed.
+

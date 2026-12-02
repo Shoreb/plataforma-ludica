@@ -49,3 +49,4 @@ Roles: docente y Niño. Entra con código de clase y avatar, sin correo.
 
 - Revisar que la app arranca el CI (`/salud` endpoint) antes de fusionar.
 - Los fixtures del TestClient usan `app.main:app`.
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (B008).

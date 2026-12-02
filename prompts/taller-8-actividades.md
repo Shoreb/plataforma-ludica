@@ -43,7 +43,7 @@ H5. Como niño, quiero acumular una racha diaria al terminar actividades, para g
 ## Criterio de éxito
 Las seis historias tienen al menos dos criterios cada una y ningún criterio usa términos vagos como rápido, fácil o adecuado.
 
-**Resultado:** [qué produjo y qué criterios hubo que corregir]
+**Resultado:** Se redactó specs/spec.md con las seis historias H1-H6, criterios Dado/Cuando/Entonces y requisitos de la mecánica. No se documentaron correcciones iterativas de criterios en la revisión.
 
 ## Modelo de datos
 
@@ -98,7 +98,7 @@ Pregunta(enunciado="En la oración «El perro corre en el parque», ¿qué hace 
 
 Criterio de éxito
 python -m pytest -v pasa todas las pruebas existentes, ruff check . no reporta errores y el comando python -c "import app.main" termina sin errores. No dejes ningún servidor en ejecución. Si después de 3 intentos no se cumple, detente y explica el problema.
-**Resultado:** [qué produjo y qué hubo que corregir]
+**Resultado:** Se implementaron los modelos Clase, Nino, Actividad, Pregunta e Intento; app/db.py con motor, crear_tablas() y obtener_sesion(); el ciclo de vida de app/main.py y el diagrama entidad-relación en specs/plan.md. No hubo correcciones iterativas documentadas.
 
 
 ## API de actividades

@@ -1,12 +1,16 @@
 """Páginas HTML de la aplicación."""
 
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
+from sqlmodel import Session
 
 from app import proyecto
+from app.db import obtener_sesion
+from app.servicios import actividades as servicio_actividades
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -25,6 +29,18 @@ def inicio(request: Request):
             "mecanica": proyecto.MECANICA,
             "version": proyecto.VERSION,
         },
+    )
+
+
+@router.get("/actividades", response_class=HTMLResponse)
+def pagina_actividades(
+    request: Request,
+    sesion: Annotated[Session, Depends(obtener_sesion)],
+):
+    return plantillas.TemplateResponse(
+        request,
+        "actividades.html",
+        {"actividades": servicio_actividades.listar_actividades(sesion)},
     )
 
 

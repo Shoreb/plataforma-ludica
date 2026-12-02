@@ -28,10 +28,15 @@ def _representacion_actividad(sesion: Session, actividad: Actividad) -> dict[str
     }
 
 
-def listar_actividades(sesion: Session) -> list[dict[str, object]]:
+def listar_actividades(
+    sesion: Session, buscar: str | None = None
+) -> list[dict[str, object]]:
     """Devuelve las actividades ordenadas por su orden, con sus preguntas."""
 
-    actividades = sesion.exec(select(Actividad).order_by(Actividad.orden)).all()
+    consulta = select(Actividad)
+    if buscar is not None:
+        consulta = consulta.where(Actividad.titulo.icontains(buscar, autoescape=True))
+    actividades = sesion.exec(consulta.order_by(Actividad.orden)).all()
     return [_representacion_actividad(sesion, actividad) for actividad in actividades]
 
 

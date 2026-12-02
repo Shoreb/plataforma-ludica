@@ -65,10 +65,11 @@ class ActividadSalida(BaseModel):
 @router.get("", response_model=list[ActividadSalida])
 def listar_actividades(
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    buscar: str | None = None,
 ) -> list[dict[str, object]]:
     """Lista las actividades ordenadas, incluyendo sus preguntas."""
 
-    return servicio_actividades.listar_actividades(sesion)
+    return servicio_actividades.listar_actividades(sesion, buscar)
 
 
 @router.post("", response_model=ActividadSalida, status_code=status.HTTP_201_CREATED)

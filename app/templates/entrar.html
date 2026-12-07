@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar a la clase{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <div class="logo" aria-hidden="true">★</div>
+    <h1>¡Vamos a leer!</h1>
+    <p class="subtitulo">Escribe el código de tu clase para comenzar.</p>
+  </header>
+
+  <section class="tarjeta">
+    {% if aviso %}
+      <p class="aviso" role="alert">{{ aviso }}</p>
+    {% endif %}
+    <form action="/entrar" method="post" class="formulario">
+      <label for="codigo">Código de la clase</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        minlength="6"
+        maxlength="6"
+        required
+        autocomplete="off"
+        autocapitalize="characters"
+      >
+      <button class="boton boton-principal" type="submit">Continuar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

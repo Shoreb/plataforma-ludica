@@ -84,5 +84,41 @@ h1 {
 .boton-principal { color: #fff; background: var(--morado); border-color: var(--morado); }
 .boton-instalar { width: 100%; margin-top: 12px; background: var(--amarillo); border-color: var(--amarillo); }
 
+.formulario { display: grid; gap: 12px; text-align: left; }
+.formulario label, .avatares legend { font-weight: 700; color: var(--morado); }
+.formulario input[type="text"], .formulario select {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 2px solid #b9accf;
+  border-radius: 10px;
+}
+.formulario > .boton { width: 100%; }
+.aviso { margin: 0 0 12px; color: #a32626; font-weight: 700; }
+.avatares {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0;
+  padding: 12px;
+  border: 2px solid #e1d8ef;
+  border-radius: 14px;
+}
+.avatares legend { padding: 0 6px; }
+.opcion-avatar {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.opcion-avatar:has(input:checked) { background: #f0eaff; }
+.opcion-avatar input { margin: 0; }
+.opcion-avatar img { width: 56px; height: 56px; }
+.opcion-avatar span { font-size: 0.85rem; text-transform: capitalize; }
+
 .ayuda { font-size: 0.95rem; }
 .pie { margin-top: 32px; font-size: 0.85rem; color: #6b5f80; }

@@ -8,6 +8,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 - Modelo de datos terminado: están implementadas las tablas Clase, Nino, Actividad, Pregunta e Intento, junto con la conexión, creación de tablas y diagrama entidad-relación.
 - API de actividades terminada: implementado el CRUD de actividades y sus preguntas con validaciones, rutas REST y servicio de negocio.
 - Carga inicial terminada: al iniciar se cargan, solo si la base está vacía, una clase de ejemplo, tres actividades de cinco preguntas y tres niños ficticios.
+- Entrada del niño implementada: selección de clase, alias y avatar; sesión Starlette y endpoints de identidad/salida.
 - El repositorio está publicado en GitHub, el CI está en verde y /salud, /docs y la página de inicio están disponibles.
 
 ## Decisiones
@@ -21,7 +22,8 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 | 2026-12-01 | Modelar Clase, Nino, Actividad, Pregunta e Intento con SQLModel y guardar las opciones como JSON | Representa el contrato de datos y permite persistir preguntas con opciones sin crear tablas adicionales. |
 | 2026-12-01 | Implementar el CRUD de actividades en rutas y separar la lógica en app/servicios/actividades.py | Mantiene una API REST clara y valida las actividades y preguntas antes de persistirlas. |
 | 2026-12-01 | Cargar una clase, tres actividades de cinco preguntas y tres niños solo cuando no existan clases | Proporciona contenido inicial utilizable sin duplicar datos en reinicios posteriores. |
+| 2026-12-07 | Implementar el ingreso del niño con código de clase, alias, avatar y sesión Starlette | Permite identificar al niño para iniciar el juego y las operaciones autenticadas posteriores. |
 
 ## Siguiente paso
 
-Continuar con el taller 9: implementar la entrada del niño, la pantalla de juego y la regla de la mecánica Racha diaria.
+Continuar con el taller 9: implementar la pantalla de juego y la regla de la mecánica Racha diaria; ejecutar pytest y Ruff cuando la validación local esté autorizada.

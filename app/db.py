@@ -10,7 +10,7 @@ from app import modelos  # noqa: F401
 URL_BASE_DATOS = os.getenv("DATABASE_URL", "sqlite:///./plataforma.db")
 ARGUMENTOS_CONEXION = {"check_same_thread": False} if URL_BASE_DATOS.startswith("sqlite") else {}
 
-motor = create_engine(URL_BASE_DATOS, connect_args=ARGUMENTOS_CONEXION)
+motor = create_engine(URL_BASE_DATOS, connect_args=ARGUMENTOS_CONEXION, echo=True)
 
 
 def crear_tablas() -> None:

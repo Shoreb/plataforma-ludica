@@ -3,19 +3,28 @@
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import APIRouter, Form, Request, status
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
-from sqlmodel import Session
 
 from app import proyecto
-from app.db import obtener_sesion
+from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
+from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
 
 router = APIRouter(include_in_schema=False)
+AVATARES = servicio_ninos.AVATARES
+
+
+def _plantilla_entrada(request: Request, aviso: str | None = None) -> HTMLResponse:
+    return plantillas.TemplateResponse(
+        request,
+        "entrar.html",
+        {"aviso": aviso},
+    )
 
 
 @router.get("/", response_class=HTMLResponse)
@@ -35,13 +44,65 @@ def inicio(request: Request):
 @router.get("/actividades", response_class=HTMLResponse)
 def pagina_actividades(
     request: Request,
-    sesion: Annotated[Session, Depends(obtener_sesion)],
+    sesion: SesionDep,
 ):
     return plantillas.TemplateResponse(
         request,
         "actividades.html",
         {"actividades": servicio_actividades.listar_actividades(sesion)},
     )
+
+
+@router.get("/entrar", response_class=HTMLResponse)
+def pagina_entrada(request: Request):
+    return _plantilla_entrada(request)
+
+
+@router.post("/entrar", response_class=HTMLResponse)
+def procesar_codigo(
+    request: Request,
+    codigo: Annotated[str, Form()],
+):
+    codigo_normalizado = codigo.strip().upper()
+    if not codigo_normalizado:
+        return _plantilla_entrada(request, "Escribe el código de tu clase.")
+    return RedirectResponse(
+        url=f"/entrar/{codigo_normalizado}",
+        status_code=status.HTTP_303_SEE_OTHER,
+    )
+
+
+@router.get("/entrar/{codigo}", response_class=HTMLResponse)
+def pagina_eleccion_nino(
+    request: Request,
+    codigo: str,
+    sesion: SesionDep,
+):
+    ninos = servicio_ninos.listar_ninos_de_clase(sesion, codigo.upper())
+    if ninos is None:
+        return _plantilla_entrada(request, "No encontramos esa clase. Revisa el código.")
+
+    return plantillas.TemplateResponse(
+        request,
+        "elegir_nino.html",
+        {"codigo": codigo.upper(), "ninos": ninos, "avatares": AVATARES},
+    )
+
+
+@router.post("/entrar/{codigo}")
+def procesar_entrada_nino(
+    request: Request,
+    codigo: str,
+    nino_id: Annotated[int, Form()],
+    avatar: Annotated[servicio_ninos.Avatar, Form()],
+    sesion: SesionDep,
+):
+    nino = servicio_ninos.ingresar_nino(sesion, codigo.upper(), nino_id, avatar)
+    if nino is None:
+        return _plantilla_entrada(request, "La clase o el alias seleccionado no existe.")
+
+    request.session["nino_id"] = nino.id
+    return RedirectResponse(url="/juego", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.get("/sw.js")

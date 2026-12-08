@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlmodel import Session
 
 from app.db import obtener_sesion
+from app.rutas.dependencias import DocenteDep
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
@@ -76,6 +77,7 @@ def listar_actividades(
 def crear_actividad(
     datos: ActividadEntrada,
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    docente: DocenteDep,
 ) -> dict[str, object]:
     """Crea una actividad y sus preguntas."""
 
@@ -102,6 +104,7 @@ def actualizar_actividad(
     actividad_id: int,
     datos: ActividadEntrada,
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    docente: DocenteDep,
 ) -> dict[str, object]:
     """Reemplaza los datos y las preguntas de una actividad existente."""
 
@@ -119,6 +122,7 @@ def actualizar_actividad(
 def eliminar_actividad(
     actividad_id: int,
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    docente: DocenteDep,
 ) -> Response:
     """Elimina una actividad existente y sus preguntas."""
 

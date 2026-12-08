@@ -12,6 +12,7 @@ from app.modelos import Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -66,6 +67,7 @@ def pagina_juego(request: Request, sesion: SesionDep):
         {
             "nino": nino,
             "actividades": servicio_actividades.listar_actividades(sesion),
+            "progreso": servicio_mecanica.progreso(sesion, nino.id),
         },
     )
 

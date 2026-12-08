@@ -13,6 +13,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 - La pantalla de juego está implementada: preguntas seguras, retroalimentación del servidor, registro del intento y páginas para jugar.
 - La mecánica Racha diaria calcula rachas y puntos desde los días con intentos, expone GET /api/progreso y muestra el estado al niño antes y después de jugar.
 - El acceso del docente usa hashes PBKDF2-SHA-256, sesiones firmadas y autorización para crear, modificar y eliminar actividades; el docente inicial se crea desde DOCENTE_CONTRASENA.
+- El reporte del docente agrega intentos, actividades distintas y tiempo de juego por niño, con filtro por alias y página protegida por sesión.
 
 ## Decisiones
 
@@ -32,4 +33,4 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Siguiente paso
 
-La autenticación del docente y la autorización del CRUD de actividades están implementadas. La validación ejecutada reporta 75 pruebas aprobadas y Ruff sin errores.
+El reporte de progreso del docente está implementado y validado: 80 pruebas aprobadas, incluidas las de aceptación, y Ruff sin errores. También se verificó la conversión a minutos y la salida del docente.

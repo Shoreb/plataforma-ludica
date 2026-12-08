@@ -11,6 +11,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 - Entrada del niño implementada: selección de clase, alias y avatar; sesión Starlette y endpoints de identidad/salida.
 - El repositorio está publicado en GitHub, el CI está en verde y /salud, /docs y la página de inicio están disponibles.
 - La pantalla de juego está implementada: preguntas seguras, retroalimentación del servidor, registro del intento y páginas para jugar.
+- La mecánica Racha diaria calcula rachas y puntos desde los días con intentos, expone GET /api/progreso y muestra el estado al niño antes y después de jugar.
 
 ## Decisiones
 
@@ -25,7 +26,8 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 | 2026-12-01 | Cargar una clase, tres actividades de cinco preguntas y tres niños solo cuando no existan clases | Proporciona contenido inicial utilizable sin duplicar datos en reinicios posteriores. |
 | 2026-12-07 | Implementar el ingreso del niño con código de clase, alias, avatar y sesión Starlette | Permite identificar al niño para iniciar el juego y las operaciones autenticadas posteriores. |
 | 2026-12-07 | Registrar el juego mediante endpoints autenticados y guardar la fecha de intentos en hora local de Colombia | Mantiene las respuestas correctas en el servidor hasta que el niño responde y permite auditar cuándo completó la actividad. |
+| 2026-12-07 | Calcular la mecánica Racha diaria desde los intentos y exponer el progreso autenticado | Evita almacenar estados duplicados y muestra racha y puntos actualizados en las pantallas del niño. |
 
 ## Siguiente paso
 
-Continuar con el taller 9: implementar la regla de la mecánica Racha diaria; ejecutar pytest y Ruff para verificar la próxima entrega.
+La mecánica Racha diaria está verificada: pasan las 63 pruebas y Ruff no reporta errores.

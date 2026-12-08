@@ -165,3 +165,62 @@ modificar `tests/` ni `requirements.txt`.
 check .`, `node --check app/static/juego.js` y `git diff --check` finalizaron sin
 errores. En este entorno no estaban disponibles `python` ni `ruff` en el `PATH`, por
 lo que se ejecutaron pytest y Ruff desde el entorno virtual del proyecto.
+
+## Regla de la mecanica
+**Objetivo:** Implementar la regla de la mecánica del proyecto, descrita en specs/contrato-
+mecanica.md, y mostrar su estado al niño en las pantallas del juego.
+
+**Herramienta y modelo:** Copilot con el modelo gpt-6-luna.
+
+**Prompt:**
+```text
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI, SQLModel y reglas de juegos educativos.
+
+## Objetivo
+Implementar la regla de la mecánica del proyecto, descrita en specs/contrato-
+mecanica.md, y mostrar su estado al niño en las pantallas del juego.
+
+## Contexto
+Lee AGENTS.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md,
+app/modelos/__init__.py, app/datos_iniciales.py, app/servicios/fechas.py,
+app/servicios/juego.py, app/rutas/juego.py, app/rutas/paginas.py,
+app/templates/juego.html, app/templates/jugar.html, app/static/juego.js,
+tests/aceptacion/conftest.py y el archivo tests/aceptacion/test_mecanica_*.py del
+proyecto. La prueba es el contrato: si el código y la prueba no coinciden, se corrige
+el código.
+
+## Restricciones
+- La regla va en un archivo nuevo app/servicios/mecanica.py, con los nombres exactos
+del contrato. Las funciones que calculan la regla no dependen de FastAPI.
+- app/servicios/mecanica.py define siempre al_registrar_intento(sesion, nino_id) y
+progreso(sesion, nino_id). POST /api/intentos llama a al_registrar_intento después de
+guardar el intento. GET /api/progreso, en app/rutas/juego.py, devuelve progreso para
+el niño de la sesión, o 401 sin sesión.
+- Si el contrato define modelos nuevos, se agregan en app/modelos/__init__.py. Si
+define endpoints adicionales, van en un router propio registrado en app/main.py.
+- Las pantallas se modifican como indica la sección Pantallas del contrato, sin
+cambiar las rutas de las páginas. Lo que el niño ve de la mecánica se obtiene de
+progreso o de los endpoints del contrato.
+- No modifiques ningún archivo de la carpeta tests, specs/contrato-mecanica.md ni
+requirements.txt.
+
+## Formato de salida
+Antes de escribir código, muestra el plan con las rutas completas de los archivos y
+espera mi aprobación.
+
+## Ejemplo
+Con la mecánica Racha diaria, estado_racha(sesion, nino_id, hoy) devuelve {"racha_actual": 1, "racha_mas_larga": 1, "puntos": 10} cuando el niño juega por primera vez hoy, y en /juego la pantalla muestra la racha y los puntos actualizados al terminar una actividad.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluida la prueba de la mecánica, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+
+**Resultado:** La implementación se completó en una iteración y requirió una
+corrección menor: Ruff detectó el orden de dos imports, que se ajustó antes de la
+verificación final. Se añadieron el cálculo de rachas y puntos desde los intentos,
+`GET /api/progreso` autenticado y la visualización del progreso en las pantallas
+del niño. La lección fue ejecutar las herramientas desde el entorno virtual del
+proyecto cuando `python` y `ruff` no están disponibles en el `PATH`, y repetir
+las comprobaciones después de corregir el lint. `.venv/bin/python -m pytest -v`
+pasó las 63 pruebas y `.venv/bin/ruff check .` finalizó sin errores.

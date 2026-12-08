@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, model_validator
 from app.modelos import Nino
 from app.rutas.dependencias import SesionDep, nino_actual
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 
 router = APIRouter(tags=["Juego"])
 
@@ -108,4 +109,15 @@ def crear_intento(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Actividad no encontrada.",
         )
+    servicio_mecanica.al_registrar_intento(sesion, nino.id)
     return intento
+
+
+@router.get("/api/progreso")
+def obtener_progreso(
+    sesion: SesionDep,
+    nino: Annotated[Nino, Depends(nino_actual)],
+) -> dict[str, int]:
+    """Devuelve el progreso de la mecánica para el niño que inició sesión."""
+
+    return servicio_mecanica.progreso(sesion, nino.id)

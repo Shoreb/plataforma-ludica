@@ -10,6 +10,13 @@
     <p class="subtitulo">Elige una actividad para practicar lectura.</p>
   </header>
 
+  <section class="tarjeta" aria-label="Tu racha diaria">
+    <h2>Tu racha diaria</h2>
+    <p>Racha actual: <strong>{{ progreso.racha_actual }}</strong> días</p>
+    <p>Racha más larga: <strong>{{ progreso.racha_mas_larga }}</strong> días</p>
+    <p>Puntos: <strong>{{ progreso.puntos }}</strong></p>
+  </section>
+
   {% if actividades %}
     <section class="lista-actividades" aria-label="Actividades disponibles">
       {% for actividad in actividades %}

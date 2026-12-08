@@ -10,6 +10,7 @@ if (pantallaJuego) {
   const retroalimentacion = document.getElementById("retroalimentacion");
   const botonSiguiente = document.getElementById("siguiente-pregunta");
   const errorJuego = document.getElementById("error-juego");
+  const estadoMecanica = document.getElementById("estado-mecanica");
   let preguntas = [];
   let indicePregunta = 0;
   let aciertos = 0;
@@ -101,8 +102,13 @@ if (pantallaJuego) {
       });
       enunciado.textContent = `¡Terminaste! Acertaste ${aciertos} de ${preguntas.length}.`;
       retroalimentacion.textContent = "¡Buen trabajo!";
+      const resultado = await solicitarJson("/api/progreso");
+      document.getElementById("racha-actual").textContent = resultado.racha_actual;
+      document.getElementById("racha-mas-larga").textContent =
+        resultado.racha_mas_larga;
+      document.getElementById("puntos").textContent = resultado.puntos;
+      estadoMecanica.hidden = false;
     } catch (error) {
-      enunciado.textContent = "No pudimos guardar tu resultado.";
       mostrarError(error);
     }
   }

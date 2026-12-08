@@ -379,3 +379,61 @@ API conserve el 401. Se añadieron `app/servicios/reporte.py`,
 por separado el comportamiento de autorización de páginas HTML y endpoints API,
 pues requieren respuestas distintas. `.venv/bin/python -m pytest -v` pasó las 80
 pruebas y `.venv/bin/ruff check .` finalizó sin errores.
+
+## Version 1.0
+**Objetivo:** Reescribir README.md para la versión 1.0 de la plataforma lúdica, de modo que otra
+persona pueda entender el producto, ejecutarlo en su equipo y publicarlo.
+
+**Herramienta y modelo:** Copilot con el modelo gpt-6-luna.
+
+**Prompt:**
+``` text
+## Rol
+Actúa como redactor técnico con experiencia en la documentación de proyectos de
+software.
+
+## Objetivo
+Reescribir README.md para la versión 1.0 de la plataforma lúdica, de modo que otra
+persona pueda entender el producto, ejecutarlo en su equipo y publicarlo.
+
+## Contexto
+Lee AGENTS.md, STATE.md, specs/spec.md, specs/respuestas-cliente.md, specs/contrato-
+mecanica.md, app/proyecto.py, requirements.txt, .env.example, render.yaml y
+.github/workflows.
+
+## Restricciones
+- El README tiene estas secciones, en este orden: Descripción, con el curso, la
+mecánica y a quién sirve; Funcionalidades, con una línea por historia de
+specs/spec.md; Requisitos; Ejecución local, con la creación del entorno virtual, la
+instalación de dependencias, la definición de SECRET_KEY y DOCENTE_CONTRASENA en
+PowerShell y el inicio del servidor; Pruebas, con pytest y Ruff; Despliegue, con
+Render, la variable DOCENTE_CONTRASENA y el CI; Dirección pública, tomada de
+URL_PUBLICA en app/proyecto.py; Limitaciones conocidas.
+- En Limitaciones conocidas se explica que en Render la base de datos es SQLite en un
+disco temporal; que en el plan gratuito ese disco se borra con cada despliegue y al
+reactivar el servicio después de una suspensión por inactividad; que con él se
+pierden los intentos, y que el contenido inicial y el docente se crean de nuevo al
+iniciar. También se explica que GET /api/actividades es público y muestra las
+respuestas correctas, y que los aciertos de cada intento los envía el navegador.
+- Cada comando va en un bloque de código y se puede copiar tal como está. Donde se
+necesite una contraseña o una clave, se escribe un valor de ejemplo entre corchetes,
+por ejemplo [contraseña del docente].
+- Lenguaje académico, neutro e impersonal, sin expresiones coloquiales.
+- Solo modifica README.md.
+- 
+## Formato de salida
+Antes de escribir, muestra el índice de secciones con una línea sobre el contenido de
+cada una y espera mi aprobación.
+
+## Criterio de éxito
+README.md tiene las ocho secciones, no contiene contraseñas ni claves reales, y
+python -m pytest -v y ruff check . siguen sin errores.
+```
+
+**Resultado:** La reescritura se completó en una iteración, después de presentar el
+índice y recibir aprobación. No fue necesario corregir el README tras su redacción.
+`git diff --check` pasó y se confirmó que el cambio original se limitó a
+`README.md`. No se pudieron ejecutar pytest ni Ruff: `python` no está disponible en
+el entorno y `python3` no tiene instalados esos paquetes. La lección es distinguir
+entre una verificación no ejecutada y una verificación aprobada, e informar esa
+limitación sin afirmar que el criterio de pruebas se cumplió.

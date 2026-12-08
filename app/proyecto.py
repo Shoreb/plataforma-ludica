@@ -12,4 +12,4 @@ MECANICA = "Racha diaria"
 # Ejemplo: "https://plataforma-ludica-abcd.onrender.com"
 URL_PUBLICA = "https://plataforma-ludica-dfuw.onrender.com"
 
-VERSION = "0.1.0"
+VERSION = "1.0.0"

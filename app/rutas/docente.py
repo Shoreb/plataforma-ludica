@@ -8,8 +8,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from app.rutas.dependencias import SesionDep
+from app.modelos import Docente
+from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import docentes as servicio_docentes
+from app.servicios import reporte as servicio_reporte
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -78,5 +80,53 @@ def procesar_ingreso(
     request.session["docente_id"] = docente.id
     return RedirectResponse(
         url="/docente/reporte",
+        status_code=status.HTTP_303_SEE_OTHER,
+    )
+
+
+@router.get("/api/reporte", tags=["Docente"])
+def reporte_api(
+    docente: DocenteDep,
+    sesion: SesionDep,
+    alias: str | None = None,
+) -> list[dict[str, int | str]]:
+    """Devuelve el progreso de cada niño para el docente autenticado."""
+
+    return servicio_reporte.progreso_por_nino(sesion, alias)
+
+
+@router.get("/docente/reporte", response_class=HTMLResponse)
+def pagina_reporte(
+    request: Request,
+    sesion: SesionDep,
+    alias: str | None = None,
+) -> Response:
+    """Muestra el progreso de los niños al docente autenticado."""
+
+    docente_id = request.session.get("docente_id")
+    if not isinstance(docente_id, int) or sesion.get(Docente, docente_id) is None:
+        request.session.pop("docente_id", None)
+        return RedirectResponse(
+            url="/docente/ingreso",
+            status_code=status.HTTP_303_SEE_OTHER,
+        )
+
+    return plantillas.TemplateResponse(
+        request,
+        "reporte.html",
+        {
+            "filas": servicio_reporte.progreso_por_nino(sesion, alias),
+            "alias": alias or "",
+        },
+    )
+
+
+@router.post("/docente/salir")
+def salir_docente(request: Request) -> RedirectResponse:
+    """Finaliza la sesión del docente."""
+
+    request.session.pop("docente_id", None)
+    return RedirectResponse(
+        url="/docente/ingreso",
         status_code=status.HTTP_303_SEE_OTHER,
     )

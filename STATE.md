@@ -10,6 +10,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 - Carga inicial terminada: al iniciar se cargan, solo si la base está vacía, una clase de ejemplo, tres actividades de cinco preguntas y tres niños ficticios.
 - Entrada del niño implementada: selección de clase, alias y avatar; sesión Starlette y endpoints de identidad/salida.
 - El repositorio está publicado en GitHub, el CI está en verde y /salud, /docs y la página de inicio están disponibles.
+- La pantalla de juego está implementada: preguntas seguras, retroalimentación del servidor, registro del intento y páginas para jugar.
 
 ## Decisiones
 
@@ -23,7 +24,8 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 | 2026-12-01 | Implementar el CRUD de actividades en rutas y separar la lógica en app/servicios/actividades.py | Mantiene una API REST clara y valida las actividades y preguntas antes de persistirlas. |
 | 2026-12-01 | Cargar una clase, tres actividades de cinco preguntas y tres niños solo cuando no existan clases | Proporciona contenido inicial utilizable sin duplicar datos en reinicios posteriores. |
 | 2026-12-07 | Implementar el ingreso del niño con código de clase, alias, avatar y sesión Starlette | Permite identificar al niño para iniciar el juego y las operaciones autenticadas posteriores. |
+| 2026-12-07 | Registrar el juego mediante endpoints autenticados y guardar la fecha de intentos en hora local de Colombia | Mantiene las respuestas correctas en el servidor hasta que el niño responde y permite auditar cuándo completó la actividad. |
 
 ## Siguiente paso
 
-Continuar con el taller 9: implementar la pantalla de juego y la regla de la mecánica Racha diaria; ejecutar pytest y Ruff cuando la validación local esté autorizada.
+Continuar con el taller 9: implementar la regla de la mecánica Racha diaria; ejecutar pytest y Ruff para verificar la próxima entrega.
